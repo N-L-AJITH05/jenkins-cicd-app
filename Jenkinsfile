@@ -49,7 +49,7 @@ pipeline {
 
         stage('Publish to Nexus') {
             steps {
-                withCredentials([usernamePassword(credentialsId: 'nexus-cred',
+                withCredentials([usernamePassword(credentialsId: 'nexus-creds',
                         usernameVariable: 'NEXUS_USER', passwordVariable: 'NEXUS_PASS')]) {
                     sh 'mvn -B deploy -DskipTests'
                 }
